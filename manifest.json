@@ -1,0 +1,43 @@
+[
+  {
+    "id": "maple-syrup",
+    "name": "Maple-Syrup",
+    "add_on": "Maple-Syrup",
+    "description": "Track investments, research companies and review significant price changes. Provides facts without investment recommendations.",
+    "tools": {
+      "script": "skills/holdings/scripts/holdings.py",
+      "schema": "holdings/v1",
+      "list": "holdings_list",
+      "read": "Read the current private portfolio.",
+      "update": "holdings_update",
+      "save": "Replace the complete private portfolio at the revision read by holdings_list. Each row requires company or symbol. Sizes are decimal strings. Returns the saved holdings.",
+      "collection": "holdings",
+      "fields": [
+        "company",
+        "symbol",
+        "exchange",
+        "currency",
+        "units",
+        "weight_percent",
+        "as_of",
+        "instrument_id"
+      ]
+    },
+    "schedules": [
+      {
+        "id": "syrup-sheet",
+        "cron": "0 6 * * *",
+        "silent": true,
+        "task": "Use holding-sheet and market-research for every current holding at 06:00 local time. Prepare the sheet, research missing data, publish, save cited summaries for all four windows and verify the saved results. Keep gaps explicit. No public message.",
+        "verify": "skills/market-research/scripts/verify.py"
+      },
+      {
+        "id": "syrup-moves",
+        "cron": "0 8 * * *",
+        "silent": false,
+        "task": "Use material-moves and market-research at 08:00 local time. Obtain missing calendar and price evidence before generating the private report. Verify the saved report. Notify only for verified moves above 5% in either direction. Explain with dated sources, history and risk context. No investment advice.",
+        "verify": "skills/market-research/scripts/verify.py"
+      }
+    ]
+  }
+]
