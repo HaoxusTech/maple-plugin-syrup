@@ -1,0 +1,17 @@
+{
+  "name": "maple-syrup",
+  "plugins": [
+    {
+      "name": "maple-syrup",
+      "source": {
+        "source": "local",
+        "path": "./modules/maple-syrup"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
