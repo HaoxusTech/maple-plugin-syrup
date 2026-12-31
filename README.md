@@ -8,6 +8,26 @@ provides factual research without investment recommendations. Turning it
 off preserves private data. Scheduled reports still require a working
 scheduler and data sources.
 
+## Package layout
+
+The repository follows the Maple plugin template. The [Maple catalog](manifest.json)
+declares one plugin, its holdings tool and two scheduled jobs. The
+[local Codex marketplace](.agents/plugins/marketplace.json) points to the same
+[package](modules/maple-syrup/.codex-plugin/plugin.json) and its four skills.
+The package also retains its local marketplace for standalone module exports.
+
+To check a release from a Linux Maple checkout with plugin inspection support,
+set `plugin` to the absolute path of this repository and run
+
+```sh
+python3 -m scripts.plugin_catalog --inspect "$plugin" --revision "$(git -C "$plugin" rev-parse HEAD)"
+```
+
+Expect the `maple-syrup` catalog entry. Discovery does not authorize access to
+private holdings or start jobs. The deployment controls approval and activation.
+
+## Holdings and research
+
 Holdings accepts partial positions in the private Git repository. The plugin
 declares two daily worker tasks in local time. At 06:00 the worker
 refreshes the private sheet and cited summaries silently. At 08:00 it

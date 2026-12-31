@@ -1,5 +1,6 @@
 {
   "name": "maple-syrup",
   "version": "2.0.0",
-  "description": "Track investments, research companies and review significant price changes. Provides facts without investment recommendations."
+  "description": "Track investments, research companies and review significant price changes. Provides facts without investment recommendations.",
+  "skills": "./skills/"
 }
